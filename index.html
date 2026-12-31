@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Flor mariposa</title>
-<meta name="description" content="Un ramo hecho con código.">
-<meta property="og:title" content="Flor mariposa">
-<meta property="og:description" content="Tocá para verla florecer.">
+<title>Para vos</title>
+<meta name="description" content="Tocá para abrir.">
+<meta property="og:title" content="Para vos">
+<meta property="og:description" content="Tocá para abrir.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
 <style>
@@ -76,6 +76,7 @@ const MARGARITAS = [
 ];
 const PIMPOLLOS = [[[-.44,-.28,.10],[-.24,.95,.2],.50,.098],[[.17,.02,-.25],[.35,.92,-.1],.27,.050]];
 const PIE = [-.06,-1.12,0], ESCALA = 314;
+const FRASE = "Feliz año. Con cariño, L.";   // la que sale si el link no trae otra
 const FIN_NACER = SEG_CRECER*.75 + 2*Math.max(...FLORES.map(f=>f[4])) + 1 + SEG_ABRIR;
 
 // ------------------------------------------------------------ utilidades
@@ -283,7 +284,7 @@ function acomodar(cols){
 }
 function dibujarTexto(seg,pal){
   const {w,h,d}=TX;d.fill(0);
-  const t=seg-SEG_CRECER-SEG_ABRIR;if(t<0||!lineas.length)return;
+  const t=seg-FIN_NACER-3.2;if(t<0||!lineas.length)return;
   const total=lineas.reduce((a,l)=>a+l.length,0),dura=max(1.3,total*.025),paso=floor(t*16);let k=0;
   lineas.forEach((l,j)=>{
     const x0=(w-l.length*6+1)>>1;
@@ -527,7 +528,7 @@ const $=id=>document.getElementById(id);
 function leerLink(){
   const h=location.hash.slice(1);
   $("editor").hidden=h!="editar";
-  if(h!="editar")frase=h.startsWith("f=")?descifrar(h.slice(2)):"";
+  if(h!="editar")frase=h.startsWith("f=")?descifrar(h.slice(2))||FRASE:FRASE;
   ajustar();
 }
 const linkDe=()=>location.href.split("#")[0]+($("frase").value.trim()?"#f="+codificar($("frase").value.trim()):"");

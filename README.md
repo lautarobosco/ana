@@ -1,8 +1,8 @@
-# Flor mariposa
+# Ramo de lirios
 
 Un ramo de lirios y margaritas que florece en la pantalla, dibujado con código en Python. Cada pétalo es una superficie 3D hecha de puntos, que se proyecta a una grilla de caracteres con brillo.
 
-**[Ver la flor en el navegador](https://lautarobosco.github.io/flor-mariposa/)**
+**[Ver la flor en el navegador](https://lautarobosco.github.io/para-vos/)**
 
 ![Animación del ramo floreciendo](flor.gif)
 
@@ -11,8 +11,8 @@ Un ramo de lirios y margaritas que florece en la pantalla, dibujado con código 
 Necesitás Python 3.10 o más nuevo.
 
 ```bash
-git clone https://github.com/lautarobosco/flor-mariposa.git
-cd flor-mariposa
+git clone https://github.com/lautarobosco/para-vos.git
+cd para-vos
 python3 -m pip install -r requirements.txt
 python3 flor.py
 ```
@@ -33,7 +33,7 @@ En Windows usá `python` en lugar de `python3`. Si tenés instalado `pygame`, de
 
 ## Versión web
 
-`index.html` es la misma flor rehecha en WebGL, sin dependencias. Para mandarla con una frase, entrá a [`#editar`](https://lautarobosco.github.io/flor-mariposa/#editar), escribila y copiá el link: la frase viaja dentro del link y no se guarda en ningún lado.
+`index.html` es la misma flor rehecha en WebGL, sin dependencias. Para mandarla con una frase, entrá a [`#editar`](https://lautarobosco.github.io/para-vos/#editar), escribila y copiá el link: la frase viaja dentro del link y no se guarda en ningún lado.
 
 ## Personalizar
 
