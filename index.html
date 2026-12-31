@@ -265,6 +265,7 @@ function letra(ch){ // 5 columnas de 8 bits
   if(vuelta)g=g.reverse().map(c=>{let r=0;for(let y=0;y<7;y++)if(c>>y&1)r|=1<<6-y;return r;});
   if("gjpqy".includes(par[0])||(par.length>1&&par[0]!=par[0].toLowerCase()))g=g.map(c=>c<<1&255);
   if(par.length>1){if(par[0]=="i")g=g.map(c=>c&254);
+    if(par=="n\u0303")g=g.map(c=>c<<1&127);   // baja la n para que la tilde no la toque
     ({"\u0301":[[3,0],[2,1]],"\u0303":[[1,1],[2,0],[3,1],[4,0]],"\u0308":[[1,0],[3,0]]}[par[1]]||[]).forEach(([x,y])=>g[x]|=1<<y);}
   return letras[ch]=g;
 }
