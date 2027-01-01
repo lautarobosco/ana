@@ -76,7 +76,7 @@ const MARGARITAS = [
 ];
 const PIMPOLLOS = [[[-.44,-.28,.10],[-.24,.95,.2],.50,.098],[[.17,.02,-.25],[.35,.92,-.1],.27,.050]];
 const PIE = [-.06,-1.12,0], ESCALA = 314;
-const FRASE = "Feliz Año. Muchos besos, L";   // la que sale si el link no trae otra
+const FRASE = "Feliz año loquita <3 Muchos besos , L";   // la que sale si el link no trae otra
 const FIN_NACER = SEG_CRECER*.75 + 2*Math.max(...FLORES.map(f=>f[4])) + 1 + SEG_ABRIR;
 
 // ------------------------------------------------------------ utilidades
@@ -273,7 +273,7 @@ function azar(a,b,c){let h=Math.imul(a+17,374761393)^Math.imul(b+5,668265263)^Ma
 let frase="",lineas=[],TX={w:1,h:1,d:new Uint8Array(4)};
 function acomodar(cols){
   lineas=[];
-  for(const par of frase.replace(/…/g,"...").replace(/[“”]/g,'"').replace(/[‘’]/g,"'").split("\n")){
+  for(const par of (cols<39?frase.replace("<3 ","<3\n"):frase).replace(/…/g,"...").replace(/[“”]/g,'"').replace(/[‘’]/g,"'").split("\n")){
     let l="";
     for(let p of par.split(/\s+/).filter(Boolean)){
       while(p.length>cols){if(l){lineas.push(l);l="";}lineas.push(p.slice(0,cols));p=p.slice(cols);}

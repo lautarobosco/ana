@@ -25,7 +25,7 @@ BICHOS = ("mariposa", "abeja")   # borra uno (o los dos) si no lo queres
 # Texto de abajo: escribi tu frase entre las comillas. Se acomoda sola en
 # renglones de hasta 39 letras y entran 4 renglones a la vez (\n = cortar renglon).
 FRASES = [
-    "Feliz Año. Muchos besos, L",
+    "Feliz año loquita <3 Muchos besos , L",
 ]
 SEG_FRASE = 12.0         # solo si hay mas de una pantalla de texto: cuanto dura cada una
 
