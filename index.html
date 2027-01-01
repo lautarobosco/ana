@@ -273,7 +273,7 @@ function azar(a,b,c){let h=Math.imul(a+17,374761393)^Math.imul(b+5,668265263)^Ma
 let frase="",lineas=[],TX={w:1,h:1,d:new Uint8Array(4)};
 function acomodar(cols){
   lineas=[];
-  for(const par of (cols<39?frase.replace("<3 ","<3\n"):frase).replace(/…/g,"...").replace(/[“”]/g,'"').replace(/[‘’]/g,"'").split("\n")){
+  for(const par of frase.replace(/…/g,"...").replace(/[“”]/g,'"').replace(/[‘’]/g,"'").split("\n")){
     let l="";
     for(let p of par.split(/\s+/).filter(Boolean)){
       while(p.length>cols){if(l){lineas.push(l);l="";}lineas.push(p.slice(0,cols));p=p.slice(cols);}
@@ -459,7 +459,8 @@ let ascii=false,G={},nPal=0,giroM=0,inclM=0,estrellas=[];
 function ajustar(){
   const cw=innerWidth,ch=innerHeight,dpr=min(devicePixelRatio||1,3);
   const s=min(cw/720,ch/840),VW=cw/s,VH=ch/s,alto=VH>1150;
-  const ct=alto?[4,5]:[3,4];acomodar(alto?29:39);
+  // en el celular: letra chica si asi entra en un solo renglon; si no, letra grande en varios
+  const grande=alto&&frase.length>39,ct=grande?[4,5]:[3,4];acomodar(grande?29:39);
   const altoTxt=lineas.length?TX.h*ct[1]:0;
   const bloque=alto?690+altoTxt:840,y0=(VH-bloque)/2;
   // pixeles de pantalla: siempre un multiplo entero de la grilla, para que no haya rayas
