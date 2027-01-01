@@ -1,22 +1,3 @@
-"""
-Lirios luminosos - arte generativo en Python.
-
-Instalar:   python3 -m pip install numpy pygame-ce
-Ejecutar:   python3 flor.py
-
-Controles:
-  arrastrar mouse  girar la planta
-  ESPACIO          volver a florecer
-  C                cambiar colores
-  A                puntos finos / letras ASCII
-  T                mostrar / ocultar el texto
-  S                guardar captura PNG
-  ESC              salir
-
-Como funciona: cada petalo es una superficie 3D hecha de miles de puntos.
-En cada cuadro se giran, se proyectan a una grilla y cada celda de la grilla
-se dibuja como un caracter: cuanto mas luz, mas "lleno" el caracter.
-"""
 import math
 import textwrap
 import time
@@ -44,7 +25,7 @@ BICHOS = ("mariposa", "abeja")   # borra uno (o los dos) si no lo queres
 # Texto de abajo: escribi tu frase entre las comillas. Se acomoda sola en
 # renglones de hasta 39 letras y entran 4 renglones a la vez (\n = cortar renglon).
 FRASES = [
-    "Escribí acá tu frase.",
+    "Feliz Año. Muchos besos, L",
 ]
 SEG_FRASE = 12.0         # solo si hay mas de una pantalla de texto: cuanto dura cada una
 
